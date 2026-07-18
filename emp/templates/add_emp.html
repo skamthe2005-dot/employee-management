@@ -15,39 +15,38 @@
 
 <div class="container mt-5">
 
-    <div class="row justify-content-center">
+  <div class="row justify-content-center">
 
-        <div class="col-md-6">
+  <div class="col-md-6">
 
-            <div class="card shadow-lg p-4 rounded-4">
+  <div class="card shadow-lg p-4 rounded-4">
 
-                <h2 class="text-center text-primary mb-4">
-                    Add Employee
-                </h2>
+  <h2 class="text-center text-primary mb-4">
+  Add Employee
+   </h2>
 
-                <form method="POST" action="/add_employee/">
+<form method="POST" action="/add_employee/">
 
-                    {% csrf_token %}
+ {% csrf_token %}
 
-                    <div class="mb-3">
-                        <label for="first_name" class="form-label">
-                            First Name
-                        </label>
+<div class="mb-3">
+    <label for="first_name" class="form-label">
+        First Name
+     </label>
 
-                        <input type="text"
-                               class="form-control"
-                               id="first_name"
-                               name="first_name"
-                               value="{{first_name}}">
-                    </div>
+     <input type="text"
+    class="form-control"
+        id="first_name"
+    name="first_name"
+    value="{{first_name}}">
+    </div>
 
-                    <div class="mb-3">
-                        <label for="last_name" class="form-label">
-                            Last Name
-                        </label>
+  <div class="mb-3">
+     <label for="last_name" class="form-label">                          Last Name
+   </label>
 
-                        <input type="text"
-                               class="form-control"
+   <input type="text"
+   class="form-control"
                                id="last_name"
                                name="last_name"
                                value="{{last_name}}">

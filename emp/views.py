@@ -2,14 +2,45 @@ from django.shortcuts import render ,HttpResponse ,redirect
 from django.db.models import Q
 from .models import employee,Role,department
 from datetime import datetime
-
+from django.contrib.auth.models import User
+from django.contrib import messages
+from django.contrib.auth import login, authenticate
 
 
 
 def index(request):
     return render(request,'index.html')
 
+def log_in(request):
+    return render(request,'login.html')
+    
 
+def login_user(request):
+    if request.method=='POST':
+        email=request.POST.get("email")
+        password=request.POST.get("password")
+
+        try:
+            user=User.objects.get(email=email)
+        except User.DoesNotExist:
+            return HttpResponse("user does not exist")
+            
+        user=authenticate(
+            request,
+            username=user.username,
+            password=password,
+        )
+        if user is not None:
+            login(
+                request,user
+            )
+            messages.success(request,"login successful")
+            return redirect('/index/')
+        return HttpResponse("Password is incorrect") 
+    return redirect('/')   
+    
+
+    
 
 
 
@@ -34,6 +65,8 @@ def add_employee(request):
         bonus = int(request.POST['bonus'])
         role = int(request.POST['role'])
         phone = int(request.POST['phone'])
+        
+        
        
 
         new_emp = employee(
@@ -44,7 +77,7 @@ def add_employee(request):
             bonus=bonus,
             role=Role.objects.get(id=role),
             phone=phone,
-           
+            
         )
 
         new_emp.save()
@@ -97,3 +130,24 @@ def filter_employee(request):
     
     else:
         return HttpResponse("An Error Occurred")
+    
+
+def signup(request):
+    if request.method=='POST':
+        username=request.POST('username')
+        fname=request.POST('fname')
+        lname=request.POST('lname')
+        email=request.POST('email')
+        password=request.POST('password')
+        password2=request.POST('password2')
+
+        #check
+        #
+
+        myuser=User.objects.create_user(username,email,password)
+        myuser.f_name=fname
+        myuser.l_name=lname
+        myuser.save()
+        messages.success(request, "Your account has been created successfully.") 
+    else:
+        return HttpResponse("user not found")
